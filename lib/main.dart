@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'pages/accelerometer_page.dart';
 import 'pages/gyroscope_page.dart';
-import 'pages/magnetometer_page.dart';
+import 'features/magnet_drawing/ui/magnet_draw_screen.dart';
 import 'features/magnet_drawing/ui/raw_view_screen.dart';
 
 void main() {
@@ -40,6 +40,17 @@ class HomePage extends StatelessWidget {
               ),
             ),
             ListTile(
+              title: const Text('Magnet Draw'),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const MagnetDrawScreen(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
               title: const Text('Raw Magnetometer'),
               onTap: () {
                 Navigator.push(
@@ -68,17 +79,6 @@ class HomePage extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) => const GyroscopePage(),
-                  ),
-                );
-              },
-            ),
-            ListTile(
-              title: const Text('Magnetometer'),
-              onTap: () {
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                    builder: (context) => const MagnetometerPage(),
                   ),
                 );
               },
