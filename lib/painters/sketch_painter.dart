@@ -1,5 +1,4 @@
-import 'dart:ui';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class Point {
   final Offset position;
@@ -49,7 +48,7 @@ class SketchPainter extends CustomPainter {
       // Draw outer glow
       final outerGlowPaint =
           Paint()
-            ..color = Colors.red.withOpacity(0.2)
+            ..color = Colors.red.withValues(alpha: 0.2)
             ..style = PaintingStyle.fill
             ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
       canvas.drawCircle(currentPosition!, 20.0, outerGlowPaint);
@@ -57,7 +56,7 @@ class SketchPainter extends CustomPainter {
       // Draw middle circle
       final middleCirclePaint =
           Paint()
-            ..color = Colors.red.withOpacity(0.5)
+            ..color = Colors.red.withValues(alpha: 0.5)
             ..style = PaintingStyle.fill;
       canvas.drawCircle(currentPosition!, 10.0, middleCirclePaint);
 

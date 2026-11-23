@@ -1,5 +1,5 @@
 import 'dart:async';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
 import '../utils/sensor_checker.dart';
 import '../painters/sketch_painter.dart';
@@ -39,7 +39,7 @@ class _AccelerometerPageState extends State<AccelerometerPage> {
     );
     _isFirstPoint = true;
 
-    _accelerometerSubscription = accelerometerEvents.listen((event) {
+    _accelerometerSubscription = accelerometerEventStream().listen((event) {
       setState(() {
         // Calculate new position
         final newPosition =
@@ -58,12 +58,12 @@ class _AccelerometerPageState extends State<AccelerometerPage> {
         // Add point to drawing
         if (_isFirstPoint) {
           _points.add(
-            Point(_currentPosition, Colors.blue.withOpacity(0.6), 2.0),
+            Point(_currentPosition, Colors.blue.withValues(alpha: 0.6), 2.0),
           );
           _isFirstPoint = false;
         } else {
           _points.add(
-            Point(_currentPosition, Colors.blue.withOpacity(0.6), 2.0),
+            Point(_currentPosition, Colors.blue.withValues(alpha: 0.6), 2.0),
           );
         }
       });
