@@ -61,7 +61,7 @@ final class FakeMagnetometerSource implements MagnetometerSource {
 
   final SourceInfo sourceInfo;
   final StreamController<FieldSample> _controller =
-      StreamController<FieldSample>.broadcast();
+      StreamController<FieldSample>.broadcast(sync: true);
 
   bool get hasListener => _controller.hasListener;
 
