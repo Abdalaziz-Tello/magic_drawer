@@ -1,16 +1,47 @@
-# magic_sketch
+# Sensor Visualizer
 
-A new Flutter project.
+A small Flutter app that draws from the phone's own motion. A cursor starts at the centre of the screen, every sensor reading nudges it, and the trail it leaves behind is the drawing. Three sensors, three pages, one canvas.
 
-## Getting Started
+## How it works
 
-This project is a starting point for a Flutter application.
+Each page subscribes to one `sensors_plus` stream and turns every event into a point:
 
-A few resources to get you started if this is your first Flutter project:
+```dart
+final newPosition = _currentPosition + Offset(event.x * 0.5, event.y * 0.5);
+```
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+The position is clamped to the screen with a 20px margin, appended to the point list, and the whole list is repainted as one stroked `Path` with a glowing cursor at the head. Listening starts and stops on demand, so you can frame a drawing instead of recording everything.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+| Page | Stream | What the motion feels like |
+| --- | --- | --- |
+| Accelerometer | `accelerometerEvents` | tilt — gravity pulls the cursor downhill |
+| Gyroscope | `gyroscopeEvents` | rotation — twisting the device steers it |
+| Magnetometer | `magnetometerEvents` | heading — the cursor answers to where the phone points |
+
+Before a page subscribes, `SensorChecker` asks whether that sensor exists on this device, so an unsupported sensor says so instead of showing a blank canvas.
+
+## Run it
+
+```bash
+flutter pub get
+flutter run
+```
+
+Use a real device. Emulators report no motion, so there is nothing to draw.
+
+## Layout
+
+```
+lib/
+  main.dart                   app shell and drawer navigation
+  pages/
+    accelerometer_page.dart
+    gyroscope_page.dart
+    magnetometer_page.dart
+  painters/
+    sketch_painter.dart       the canvas — path plus cursor
+  utils/
+    sensor_checker.dart       sensor availability
+```
+
+Built with Flutter and [sensors_plus](https://pub.dev/packages/sensors_plus).
