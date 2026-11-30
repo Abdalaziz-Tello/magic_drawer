@@ -7,12 +7,13 @@ void main() {
     expect(find.text('Sensor Visualizer'), findsOneWidget);
   });
 
-  testWidgets('drawer lists the four tools', (t) async {
+  testWidgets('drawer lists the tools', (t) async {
     await t.pumpWidget(const MyApp());
     await t.tap(find.byTooltip('Open navigation menu'));
     await t.pumpAndSettle();
     for (final s in [
       'Magnet Draw',
+      'Recorded Sessions',
       'Raw Magnetometer',
       'Accelerometer',
       'Gyroscope',

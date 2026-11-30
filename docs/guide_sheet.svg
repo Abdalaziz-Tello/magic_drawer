@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="210.0mm" height="297.0mm" viewBox="0 0 210.0 297.0">
+<rect width="210.0" height="297.0" fill="#fff"/>
+<text x="10.0" y="15.0" font-family="Helvetica, Arial, sans-serif" font-size="5.0" fill="#000">Magic Sketch - guide sheet (generated; do not edit by hand)</text>
+<text x="10.0" y="22.0" font-family="Helvetica, Arial, sans-serif" font-size="3.6" fill="#000">Print at 100% / actual size, NOT "fit to page". The bar below must be exactly 10 cm.</text>
+<text x="10.0" y="29.0" font-family="Helvetica, Arial, sans-serif" font-size="3.6" fill="#000">Put the paper's LEFT edge against the phone's right edge (book edge), bottom edges level.</text>
+<text x="10.0" y="36.0" font-family="Helvetica, Arial, sans-serif" font-size="3.6" fill="#000">Calibrate on the numbered dots, then in the app tap Trace, pick a shape and trace it here.</text>
+<line x1="20" y1="55.0" x2="120" y2="55.0" stroke="#000" stroke-width="0.5"/>
+<line x1="20" y1="51.0" x2="20" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="30" y1="53.0" x2="30" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="40" y1="53.0" x2="40" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="50" y1="53.0" x2="50" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="60" y1="53.0" x2="60" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="70" y1="51.0" x2="70" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="80" y1="53.0" x2="80" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="90" y1="53.0" x2="90" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="100" y1="53.0" x2="100" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="110" y1="53.0" x2="110" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<line x1="120" y1="51.0" x2="120" y2="55.0" stroke="#000" stroke-width="0.4"/>
+<text x="124.0" y="56.5" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#000">10 cm</text>
+<path d="M 0.5,282.0 L 0.5,296.5 L 15,296.5" fill="none" stroke="#000" stroke-width="0.8"/>
+<text x="3.0" y="287.0" font-family="Helvetica, Arial, sans-serif" font-size="2.8" fill="#000">origin (0,0) =</text>
+<text x="3.0" y="291.0" font-family="Helvetica, Arial, sans-serif" font-size="2.8" fill="#000">phone corner</text>
+<polyline points="30.00,257.00 90.00,257.00" fill="none" stroke="#d62728" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<text x="150.0" y="80.0" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#d62728">— Horizontal line</text>
+<polyline points="60.00,277.00 60.00,197.00" fill="none" stroke="#1f77b4" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<text x="150.0" y="87.0" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#1f77b4">— Vertical line</text>
+<polyline points="35.00,262.00 85.00,262.00 85.00,212.00 35.00,212.00 35.00,262.00" fill="none" stroke="#2ca02c" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<text x="150.0" y="94.0" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#2ca02c">— Square</text>
+<polyline points="85.00,237.00 84.90,234.82 84.62,232.66 84.15,230.53 83.49,228.45 82.66,226.43 81.65,224.50 80.48,222.66 79.15,220.93 77.68,219.32 76.07,217.85 74.34,216.52 72.50,215.35 70.57,214.34 68.55,213.51 66.47,212.85 64.34,212.38 62.18,212.10 60.00,212.00 57.82,212.10 55.66,212.38 53.53,212.85 51.45,213.51 49.43,214.34 47.50,215.35 45.66,216.52 43.93,217.85 42.32,219.32 40.85,220.93 39.52,222.66 38.35,224.50 37.34,226.43 36.51,228.45 35.85,230.53 35.38,232.66 35.10,234.82 35.00,237.00 35.10,239.18 35.38,241.34 35.85,243.47 36.51,245.55 37.34,247.57 38.35,249.50 39.52,251.34 40.85,253.07 42.32,254.68 43.93,256.15 45.66,257.48 47.50,258.65 49.43,259.66 51.45,260.49 53.53,261.15 55.66,261.62 57.82,261.90 60.00,262.00 62.18,261.90 64.34,261.62 66.47,261.15 68.55,260.49 70.57,259.66 72.50,258.65 74.34,257.48 76.07,256.15 77.68,254.68 79.15,253.07 80.48,251.34 81.65,249.50 82.66,247.57 83.49,245.55 84.15,243.47 84.62,241.34 84.90,239.18 85.00,237.00" fill="none" stroke="#9467bd" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<text x="150.0" y="101.0" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#9467bd">— Circle</text>
+<polyline points="30.00,267.00 50.00,207.00 70.00,267.00 90.00,207.00" fill="none" stroke="#ff7f0e" stroke-width="0.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<text x="150.0" y="108.0" font-family="Helvetica, Arial, sans-serif" font-size="4.0" fill="#ff7f0e">— Zigzag</text>
+<circle cx="30.00" cy="277.00" r="1.5" fill="#000"/>
+<text x="32.5" y="274.5" font-family="Helvetica, Arial, sans-serif" font-size="4.5" fill="#000">1</text>
+<circle cx="90.00" cy="277.00" r="1.5" fill="#000"/>
+<text x="92.5" y="274.5" font-family="Helvetica, Arial, sans-serif" font-size="4.5" fill="#000">2</text>
+<circle cx="30.00" cy="197.00" r="1.5" fill="#000"/>
+<text x="32.5" y="194.5" font-family="Helvetica, Arial, sans-serif" font-size="4.5" fill="#000">3</text>
+<circle cx="90.00" cy="197.00" r="1.5" fill="#000"/>
+<text x="92.5" y="194.5" font-family="Helvetica, Arial, sans-serif" font-size="4.5" fill="#000">4</text>
+<circle cx="60.00" cy="237.00" r="1.5" fill="#000"/>
+<text x="62.5" y="234.5" font-family="Helvetica, Arial, sans-serif" font-size="4.5" fill="#000">5</text>
+</svg>

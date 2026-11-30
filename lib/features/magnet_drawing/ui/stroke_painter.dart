@@ -11,6 +11,7 @@ class StrokePainter extends CustomPainter {
     required this.scalePxPerCm,
     required this.layoutCentre,
     required this.revision,
+    this.guide = const [],
   });
 
   final List<List<Vec3>> strokes;
@@ -21,6 +22,9 @@ class StrokePainter extends CustomPainter {
   /// Bumped whenever strokes change, since the list is mutated in place.
   final int revision;
 
+  /// Target shape drawn faintly under the ink during a guided trial.
+  final List<List<Vec3>> guide;
+
   Offset _toPx(Vec3 p, Size size) => Offset(
     size.width / 2 + (p.x - layoutCentre.x) * scalePxPerCm,
     size.height / 2 - (p.y - layoutCentre.y) * scalePxPerCm,
@@ -28,22 +32,24 @@ class StrokePainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    _drawPolylines(
+      canvas,
+      size,
+      guide,
+      Paint()
+        ..color = Colors.grey.shade400
+        ..strokeWidth = 6
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..style = PaintingStyle.stroke,
+    );
     final ink = Paint()
       ..color = Colors.indigo
       ..strokeWidth = 2.5
       ..strokeCap = StrokeCap.round
       ..strokeJoin = StrokeJoin.round
       ..style = PaintingStyle.stroke;
-    for (final s in strokes) {
-      if (s.isEmpty) continue;
-      final start = _toPx(s.first, size);
-      final path = Path()..moveTo(start.dx, start.dy);
-      for (final p in s.skip(1)) {
-        final o = _toPx(p, size);
-        path.lineTo(o.dx, o.dy);
-      }
-      canvas.drawPath(path, ink);
-    }
+    _drawPolylines(canvas, size, strokes, ink);
     final c = cursor;
     if (c != null) {
       final o = _toPx(c, size);
@@ -52,9 +58,28 @@ class StrokePainter extends CustomPainter {
     }
   }
 
+  void _drawPolylines(
+    Canvas canvas,
+    Size size,
+    List<List<Vec3>> lines,
+    Paint paint,
+  ) {
+    for (final s in lines) {
+      if (s.isEmpty) continue;
+      final start = _toPx(s.first, size);
+      final path = Path()..moveTo(start.dx, start.dy);
+      for (final p in s.skip(1)) {
+        final o = _toPx(p, size);
+        path.lineTo(o.dx, o.dy);
+      }
+      canvas.drawPath(path, paint);
+    }
+  }
+
   @override
   bool shouldRepaint(StrokePainter old) =>
       old.revision != revision ||
       old.cursor != cursor ||
+      old.guide != guide ||
       old.scalePxPerCm != scalePxPerCm;
 }

@@ -3,6 +3,7 @@ import 'pages/accelerometer_page.dart';
 import 'pages/gyroscope_page.dart';
 import 'features/magnet_drawing/ui/magnet_draw_screen.dart';
 import 'features/magnet_drawing/ui/raw_view_screen.dart';
+import 'features/magnet_drawing/ui/sessions_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -46,6 +47,17 @@ class HomePage extends StatelessWidget {
                   context,
                   MaterialPageRoute(
                     builder: (context) => const MagnetDrawScreen(),
+                  ),
+                );
+              },
+            ),
+            ListTile(
+              title: const Text('Recorded Sessions'),
+              onTap: () {
+                Navigator.push(
+                  context,
+                  MaterialPageRoute(
+                    builder: (context) => const SessionsScreen(),
                   ),
                 );
               },

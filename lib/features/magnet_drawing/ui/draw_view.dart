@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../domain/calibration_layout.dart';
+import '../domain/guide_targets.dart';
 import '../domain/tracking_pipeline.dart';
 import '../domain/vec3.dart';
 import 'magnet_session_controller.dart';
@@ -35,8 +36,49 @@ class DrawView extends StatelessWidget {
     );
   }
 
+  void _pickTarget(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      builder: (sheet) => SafeArea(
+        child: ListView(
+          shrinkWrap: true,
+          children: [
+            const ListTile(
+              title: Text('Trace a shape'),
+              subtitle: Text(
+                'Trace it on the printed guide sheet, then tap Done.',
+              ),
+            ),
+            for (final t in guideTargets)
+              ListTile(
+                title: Text(t.label),
+                onTap: () {
+                  Navigator.pop(sheet);
+                  controller.startTrial(t);
+                },
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  void _finishTrial(BuildContext context) {
+    final error = controller.finishTrial();
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          error == null
+              ? 'Nothing was drawn — trial saved as empty.'
+              : 'Saved. Mean error ${error.toStringAsFixed(2)} cm',
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final target = controller.activeTarget;
     final f = controller.lastFrame;
     final status = f?.status;
     final saturated = status == TrackStatus.saturated;
@@ -52,6 +94,7 @@ class DrawView extends StatelessWidget {
                 scalePxPerCm: controller.settings.scalePxPerCm,
                 layoutCentre: _layoutCentre,
                 revision: revision,
+                guide: target?.polylines ?? const [],
               ),
             ),
           ),
@@ -83,10 +126,30 @@ class DrawView extends StatelessWidget {
             ),
           ),
         ),
+        if (target != null)
+          Container(
+            width: double.infinity,
+            color: Colors.amber.shade100,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: [
+                Expanded(child: Text('Trace: ${target.label}')),
+                TextButton(
+                  onPressed: controller.cancelTrial,
+                  child: const Text('Cancel'),
+                ),
+                FilledButton(
+                  onPressed: () => _finishTrial(context),
+                  child: const Text('Done'),
+                ),
+              ],
+            ),
+          ),
         Padding(
           padding: const EdgeInsets.all(8),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          child: Wrap(
+            alignment: WrapAlignment.center,
+            spacing: 8,
             children: [
               OutlinedButton(
                 onPressed: controller.clearDrawing,
@@ -95,6 +158,10 @@ class DrawView extends StatelessWidget {
               OutlinedButton(
                 onPressed: controller.recalibrate,
                 child: const Text('Recalibrate'),
+              ),
+              OutlinedButton(
+                onPressed: () => _pickTarget(context),
+                child: const Text('Trace'),
               ),
               FilledButton(
                 onPressed: () => _openTune(context),

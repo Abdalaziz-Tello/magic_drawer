@@ -9,7 +9,9 @@ import '../domain/calibration.dart';
 import '../domain/calibration_layout.dart';
 import '../domain/drawing.dart';
 import '../domain/field_sample.dart';
+import '../domain/guide_targets.dart';
 import '../domain/rate_meter.dart';
+import '../domain/session_log.dart';
 import '../domain/stability_detector.dart';
 import '../domain/tracking_pipeline.dart';
 import '../domain/tuning_settings.dart';
@@ -31,11 +33,19 @@ final class MagnetSessionController extends ChangeNotifier {
     required this.source,
     this.saturationFallbackUt = iosSaturationUt,
     this.sensorTimeout = const Duration(seconds: 2),
-  });
+    this._recorder,
+    this.sessionId = 'unsaved',
+    DateTime Function()? now,
+  }) : _now = now ?? DateTime.now;
 
   final MagnetometerSource source;
   final double saturationFallbackUt;
   final Duration sensorTimeout;
+
+  /// Id written to the session log header.
+  final String sessionId;
+  final SessionRecorder? _recorder;
+  final DateTime Function() _now;
 
   SessionPhase _phase = SessionPhase.waitingForSensor;
   SourceInfo? _sourceInfo;
@@ -56,6 +66,8 @@ final class MagnetSessionController extends ChangeNotifier {
   Vec3 _lastRaw = Vec3.zero;
   final Drawing drawing = Drawing();
   TuningSettings _settings = const TuningSettings();
+  Duration _lastT = Duration.zero;
+  GuideTarget? _activeTarget;
 
   SessionPhase get phase => _phase;
   SourceInfo? get sourceInfo => _sourceInfo;
@@ -65,6 +77,9 @@ final class MagnetSessionController extends ChangeNotifier {
   CalibrationOutcome? get calibration => _calibration;
   TrackFrame? get lastFrame => _lastFrame;
   TuningSettings get settings => _settings;
+
+  /// Shape being traced in a guided trial, if any.
+  GuideTarget? get activeTarget => _activeTarget;
 
   /// Latest field with the baseline removed (raw if no baseline yet), µT.
   Vec3 get magnetField => _lastRaw - (_baseline ?? Vec3.zero);
@@ -91,6 +106,16 @@ final class MagnetSessionController extends ChangeNotifier {
     } on Object {
       _sourceInfo = const SourceInfo(label: 'unknown');
     }
+    if (_disposed) return;
+    _recorder?.header(
+      sessionId: sessionId,
+      startedAt: _now(),
+      sourceLabel: _sourceInfo!.label,
+      maxRangeUt: _sourceInfo!.maxRangeUt,
+      saturationUt: saturationUt,
+      calibrationDots: calibrationDots,
+      settings: _settings,
+    );
     _notifyNow();
   }
 
@@ -102,6 +127,7 @@ final class MagnetSessionController extends ChangeNotifier {
   }
 
   void recalibrate() {
+    if (_activeTarget != null) cancelTrial();
     drawing.clear();
     _lastFrame = null;
     beginBaseline();
@@ -109,30 +135,69 @@ final class MagnetSessionController extends ChangeNotifier {
 
   void clearDrawing() {
     drawing.clear();
+    _recorder?.clear(_lastT);
     _notifyNow();
   }
 
   void updateSettings(TuningSettings s) {
+    if (s == _settings) return;
     _settings = s;
+    _recorder?.settings(_lastT, s);
+    _notifyNow();
+  }
+
+  /// Starts a guided trial: clears the canvas and asks the user to trace
+  /// [target] on the printed guide sheet. Ends any running trial first.
+  void startTrial(GuideTarget target) {
+    if (_activeTarget != null) cancelTrial();
+    drawing.clear();
+    _recorder?.clear(_lastT);
+    _activeTarget = target;
+    _recorder?.trialStart(_lastT, target.id);
+    _notifyNow();
+  }
+
+  /// Ends the trial and returns the trace error in cm (null if nothing was
+  /// drawn).
+  double? finishTrial() {
+    final target = _activeTarget;
+    if (target == null) return null;
+    final error = traceErrorCm(drawing.strokes, target);
+    _recorder?.trialEnd(_lastT, target.id, completed: true, errorCm: error);
+    _activeTarget = null;
+    _notifyNow();
+    return error;
+  }
+
+  void cancelTrial() {
+    final target = _activeTarget;
+    if (target == null) return;
+    _recorder?.trialEnd(_lastT, target.id, completed: false);
+    _activeTarget = null;
     _notifyNow();
   }
 
   void _onSample(FieldSample s) {
     _lastRaw = s.field;
+    _lastT = s.timestamp;
     _sampleRateHz = _rateMeter.add(s.timestamp);
     switch (_phase) {
       case SessionPhase.waitingForSensor:
         _sensorTimer?.cancel();
         _setPhase(SessionPhase.setup);
       case SessionPhase.baseline:
+        _recorder?.sample(s);
         if (_baselineEstimator.add(s)) {
           _baseline = _baselineEstimator.baseline;
+          _recorder?.baseline(s.timestamp, _baseline!);
           _startCalibration();
         }
       case SessionPhase.calibrating:
+        _recorder?.sample(s);
         _calibrationSample(s);
       case SessionPhase.drawing:
         final f = _pipeline!.process(s, _settings);
+        _recorder?.sample(s, frame: f);
         _lastFrame = f;
         drawing.add(f);
       case SessionPhase.setup ||
@@ -160,6 +225,7 @@ final class MagnetSessionController extends ChangeNotifier {
       if ((mean - prev).length < 0.25 * prev.length + 3) return;
     }
     _capturedFields.add(mean);
+    _recorder?.dotCaptured(s.timestamp, _capturedFields.length - 1, mean);
     _detector!.reset();
     if (_capturedFields.length < calibrationDots.length) {
       _notifyNow();
@@ -167,6 +233,7 @@ final class MagnetSessionController extends ChangeNotifier {
     }
     final outcome = fitCalibration(dots: calibrationDots, fields: _capturedFields);
     _calibration = outcome;
+    _recorder?.calibration(s.timestamp, _capturedFields, outcome);
     if (outcome.isAcceptable) {
       _pipeline = TrackingPipeline(
         baseline: _baseline!,
@@ -182,6 +249,7 @@ final class MagnetSessionController extends ChangeNotifier {
 
   void _setPhase(SessionPhase p) {
     _phase = p;
+    _recorder?.phase(_lastT, p.name);
     _notifyNow();
   }
 
@@ -203,6 +271,8 @@ final class MagnetSessionController extends ChangeNotifier {
     _sub?.cancel();
     _sensorTimer?.cancel();
     _notifyTimer?.cancel();
+    // Fire-and-forget: FileLineSink.close never throws.
+    unawaited(_recorder?.close());
     super.dispose();
   }
 }

@@ -1,6 +1,11 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/magnetometer_source.dart';
+import '../data/session_log_store.dart';
+import '../domain/session_log.dart';
 import 'baseline_view.dart';
 import 'calibration_view.dart';
 import 'draw_view.dart';
@@ -9,17 +14,26 @@ import 'setup_view.dart';
 
 /// Entry screen for magnet drawing; shows the view for the current phase.
 class MagnetDrawScreen extends StatefulWidget {
-  const MagnetDrawScreen({super.key, this.source});
+  const MagnetDrawScreen({super.key, this.source, this.store});
 
   final MagnetometerSource? source;
+
+  /// Where session logs go; defaults to the app documents directory.
+  final SessionLogStore? store;
 
   @override
   State<MagnetDrawScreen> createState() => _MagnetDrawScreenState();
 }
 
 class _MagnetDrawScreenState extends State<MagnetDrawScreen> {
+  final String _sessionId = newSessionId(DateTime.now(), math.Random());
+  late final SessionRecorder _recorder = SessionRecorder(
+    (widget.store ?? SessionLogStore()).open(_sessionId),
+  );
   late final MagnetSessionController _c = MagnetSessionController(
     source: widget.source ?? createPlatformMagnetometerSource(),
+    recorder: _recorder,
+    sessionId: _sessionId,
   );
   int _revision = 0;
 
@@ -27,7 +41,17 @@ class _MagnetDrawScreenState extends State<MagnetDrawScreen> {
   void initState() {
     super.initState();
     _c.addListener(_onChange);
-    _c.start();
+    unawaited(_startSession());
+  }
+
+  Future<void> _startSession() async {
+    await _c.start();
+    try {
+      _recorder.device(await readDeviceInfo());
+    } on Object catch (e) {
+      // Device info only enriches the log; recording continues without it.
+      debugPrint('Device info unavailable: $e');
+    }
   }
 
   void _onChange() {
