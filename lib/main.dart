@@ -3,6 +3,7 @@ import 'pages/accelerometer_page.dart';
 import 'pages/gyroscope_page.dart';
 import 'features/magnet_drawing/ui/magnet_draw_screen.dart';
 import 'features/magnet_drawing/ui/raw_view_screen.dart';
+import 'features/magnet_drawing/ui/sensor_consent.dart';
 import 'features/magnet_drawing/ui/sessions_screen.dart';
 
 void main() {
@@ -42,8 +43,10 @@ class HomePage extends StatelessWidget {
             ),
             ListTile(
               title: const Text('Magnet Draw'),
-              onTap: () {
-                Navigator.push(
+              onTap: () async {
+                if (!await ensureSensorConsent(context)) return;
+                if (!context.mounted) return;
+                await Navigator.push(
                   context,
                   MaterialPageRoute(
                     builder: (context) => const MagnetDrawScreen(),

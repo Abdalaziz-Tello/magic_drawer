@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Magnetometer sampling above 200 Hz (Android 12+); install-time, no prompt. -->
+    <uses-permission android:name="android.permission.HIGH_SAMPLING_RATE_SENSORS"/>
     <application
         android:label="magic_sketch"
         android:name="${applicationName}"
