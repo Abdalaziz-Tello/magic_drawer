@@ -1,0 +1,61 @@
+name: Bug report / بلاغ عن خطأ
+description: Something in the app doesn't work as expected. / شيء في التطبيق لا يعمل كما هو متوقع.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please fill in every field so we can reproduce the problem.
+
+        ---
+
+        شكراً على البلاغ! يُرجى تعبئة جميع الحقول حتى نتمكن من تكرار المشكلة.
+  - type: input
+    id: device
+    attributes:
+      label: Device model / طراز الجهاز
+      placeholder: "e.g. Samsung Galaxy S23, iPhone 14"
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and version / نظام التشغيل وإصداره
+      placeholder: "e.g. Android 14, iOS 18.2"
+    validations:
+      required: true
+  - type: dropdown
+    id: page
+    attributes:
+      label: Which page? / في أي صفحة؟
+      options:
+        - Magnet Draw
+        - Raw Magnetometer
+        - Recorded Sessions
+        - Accelerometer
+        - Gyroscope
+        - Other / غير ذلك
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / خطوات تكرار المشكلة
+      placeholder: |
+        1. Open ...
+        2. Tap ...
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour / السلوك المتوقع
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behaviour / السلوك الفعلي
+      description: Screenshots or a short video help a lot. / الصور أو مقطع فيديو قصير يساعدان كثيراً.
+    validations:
+      required: true

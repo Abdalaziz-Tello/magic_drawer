@@ -1,0 +1,35 @@
+name: Feature request / اقتراح ميزة
+description: Suggest an idea for the app. / اقترح فكرة للتطبيق.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Describe the problem first, then your idea. Small, focused requests are easiest to pick up.
+
+        ---
+
+        اشرح المشكلة أولاً، ثم فكرتك. الطلبات الصغيرة والمحددة هي الأسهل للتنفيذ.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem does this solve? / ما المشكلة التي تحلّها؟
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: Your idea / فكرتك
+      description: What should happen, and on which page? / ماذا يجب أن يحدث، وفي أي صفحة؟
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered / بدائل فكّرت فيها
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contribution / المساهمة
+      options:
+        - label: I'd like to implement this myself. / أرغب في تنفيذ هذه الميزة بنفسي.
