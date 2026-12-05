@@ -83,8 +83,11 @@ final class TrackingPipeline {
       magnetField: magnet,
       status: TrackStatus.tracking,
       residualUt: solved.residualUt,
-      position: Vec3(_fx.filter(p.x, s.timestamp), _fy.filter(p.y, s.timestamp),
-          p.z),
+      position: Vec3(
+        _fx.filter(p.x, s.timestamp),
+        _fy.filter(p.y, s.timestamp),
+        p.z,
+      ),
     );
   }
 

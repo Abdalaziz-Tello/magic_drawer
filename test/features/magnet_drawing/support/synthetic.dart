@@ -42,7 +42,11 @@ Vec3 synthField(
 Vec3 tiltedMoment(double degrees, math.Random rng) {
   final t = degrees * math.pi / 180;
   final a = rng.nextDouble() * 2 * math.pi;
-  return Vec3(math.sin(t) * math.cos(a), math.sin(t) * math.sin(a), math.cos(t));
+  return Vec3(
+    math.sin(t) * math.cos(a),
+    math.sin(t) * math.sin(a),
+    math.cos(t),
+  );
 }
 
 Matcher vecCloseTo(Vec3 expected, [double tol = 1e-6]) => predicate<Vec3>(

@@ -28,7 +28,10 @@ final class Rig {
 
   TrackFrame feedRaw(Vec3 raw) {
     final f = pipeline.process(
-      FieldSample(field: raw, timestamp: Duration(milliseconds: _tMs)),
+      FieldSample(
+        field: raw,
+        timestamp: Duration(milliseconds: _tMs),
+      ),
       settings,
     );
     _tMs += 10;
@@ -105,8 +108,10 @@ void main() {
     expect(pts.length, greaterThan(300));
     final cx = pts.map((p) => p.x).reduce((a, b) => a + b) / pts.length;
     final cy = pts.map((p) => p.y).reduce((a, b) => a + b) / pts.length;
-    expect(math.sqrt(math.pow(cx - 4, 2) + math.pow(cy - 12, 2)),
-        lessThan(0.7));
+    expect(
+      math.sqrt(math.pow(cx - 4, 2) + math.pow(cy - 12, 2)),
+      lessThan(0.7),
+    );
     for (final p in pts) {
       final r = math.sqrt(math.pow(p.x - cx, 2) + math.pow(p.y - cy, 2));
       expect(r, closeTo(2, 0.7));

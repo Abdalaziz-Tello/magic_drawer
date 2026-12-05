@@ -81,8 +81,11 @@ void main() {
       final f = synthField(p, noiseUt: 1, rng: rng);
       final warm = solver.solve(f, warmStart: last);
       final cold = solver.solve(f);
-      expect(warm.residualUt, lessThanOrEqualTo(cold.residualUt + 0.01),
-          reason: 'step $i');
+      expect(
+        warm.residualUt,
+        lessThanOrEqualTo(cold.residualUt + 0.01),
+        reason: 'step $i',
+      );
       sum += planarError(warm.position, p);
       last = warm.position;
     }

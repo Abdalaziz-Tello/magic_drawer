@@ -11,6 +11,7 @@ final class CalibrationParams {
   final Vec3 sensor;
 
   @override
-  String toString() => 'CalibrationParams(k: ${k.toStringAsFixed(0)}, '
+  String toString() =>
+      'CalibrationParams(k: ${k.toStringAsFixed(0)}, '
       'sensor: $sensor)';
 }

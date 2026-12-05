@@ -7,8 +7,10 @@ import 'package:magic_sketch/features/magnet_drawing/domain/vec3.dart';
 
 import '../support/synthetic.dart';
 
-FieldSample at(int ms, Vec3 f) =>
-    FieldSample(field: f, timestamp: Duration(milliseconds: ms));
+FieldSample at(int ms, Vec3 f) => FieldSample(
+  field: f,
+  timestamp: Duration(milliseconds: ms),
+);
 
 void main() {
   test('baseline averages steady field', () {

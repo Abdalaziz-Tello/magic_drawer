@@ -70,8 +70,9 @@ class _MagnetDrawScreenState extends State<MagnetDrawScreen> {
     return Scaffold(
       appBar: AppBar(title: const Text('Magnet Draw')),
       body: switch (_c.phase) {
-        SessionPhase.waitingForSensor =>
-          const Center(child: CircularProgressIndicator()),
+        SessionPhase.waitingForSensor => const Center(
+          child: CircularProgressIndicator(),
+        ),
         SessionPhase.sensorUnavailable => const Center(
           child: Text('No magnetometer found on this device'),
         ),

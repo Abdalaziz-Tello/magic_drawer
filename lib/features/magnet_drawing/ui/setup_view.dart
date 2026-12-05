@@ -63,7 +63,10 @@ class _SetupPainter extends CustomPainter {
 
     canvas.drawRRect(
       RRect.fromRectAndRadius(
-        Rect.fromPoints(px(const Vec3(-_phoneW, 0, 0)), px(const Vec3(0, _phoneH, 0))),
+        Rect.fromPoints(
+          px(const Vec3(-_phoneW, 0, 0)),
+          px(const Vec3(0, _phoneH, 0)),
+        ),
         const Radius.circular(8),
       ),
       Paint()..color = Colors.grey.shade300,
@@ -78,12 +81,12 @@ class _SetupPainter extends CustomPainter {
       final o = px(calibrationDots[i]);
       canvas.drawCircle(o, 6, Paint()..color = Colors.indigo);
       TextPainter(
-        text: TextSpan(
-          text: '${i + 1}',
-          style: const TextStyle(color: Colors.indigo, fontSize: 12),
-        ),
-        textDirection: TextDirection.ltr,
-      )
+          text: TextSpan(
+            text: '${i + 1}',
+            style: const TextStyle(color: Colors.indigo, fontSize: 12),
+          ),
+          textDirection: TextDirection.ltr,
+        )
         ..layout()
         ..paint(canvas, o + const Offset(8, -16));
     }

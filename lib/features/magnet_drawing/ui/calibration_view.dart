@@ -39,7 +39,10 @@ class CalibrationView extends StatelessWidget {
           const SizedBox(height: 16),
           Text('Field: ${magnitudeUt.toStringAsFixed(1)} µT'),
           const SizedBox(height: 32),
-          OutlinedButton(onPressed: onStartOver, child: const Text('Start over')),
+          OutlinedButton(
+            onPressed: onStartOver,
+            child: const Text('Start over'),
+          ),
         ],
       ),
     );

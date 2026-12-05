@@ -91,11 +91,14 @@ final class MagnetSessionController extends ChangeNotifier {
 
   Future<void> start() async {
     _phase = SessionPhase.waitingForSensor;
-    _sub = source.samples().listen(_onSample, onError: (Object _) {
-      if (_phase == SessionPhase.waitingForSensor) {
-        _setPhase(SessionPhase.sensorUnavailable);
-      }
-    });
+    _sub = source.samples().listen(
+      _onSample,
+      onError: (Object _) {
+        if (_phase == SessionPhase.waitingForSensor) {
+          _setPhase(SessionPhase.sensorUnavailable);
+        }
+      },
+    );
     _sensorTimer = Timer(sensorTimeout, () {
       if (_phase == SessionPhase.waitingForSensor) {
         _setPhase(SessionPhase.sensorUnavailable);
@@ -231,7 +234,10 @@ final class MagnetSessionController extends ChangeNotifier {
       _notifyNow();
       return;
     }
-    final outcome = fitCalibration(dots: calibrationDots, fields: _capturedFields);
+    final outcome = fitCalibration(
+      dots: calibrationDots,
+      fields: _capturedFields,
+    );
     _calibration = outcome;
     _recorder?.calibration(s.timestamp, _capturedFields, outcome);
     if (outcome.isAcceptable) {

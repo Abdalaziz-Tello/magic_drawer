@@ -3,7 +3,9 @@ import 'package:sensors_plus/sensors_plus.dart';
 class SensorChecker {
   static Future<bool> isAccelerometerAvailable() async {
     try {
-      await accelerometerEventStream().first.timeout(const Duration(seconds: 2));
+      await accelerometerEventStream().first.timeout(
+        const Duration(seconds: 2),
+      );
       return true;
     } catch (e) {
       return false;

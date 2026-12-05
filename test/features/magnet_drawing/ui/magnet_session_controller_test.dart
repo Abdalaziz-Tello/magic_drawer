@@ -85,15 +85,20 @@ void main() {
       rig.emitFor(300, () => earth); // pen lifted between dots
       rig.emitFor(1200, () => rig.magnetAt(calibrationDots[i]));
     }
-    expect(rig.controller.phase, SessionPhase.drawing,
-        reason: 'rms ${rig.controller.calibration?.rmsUt}');
+    expect(
+      rig.controller.phase,
+      SessionPhase.drawing,
+      reason: 'rms ${rig.controller.calibration?.rmsUt}',
+    );
 
     final centre = calibrationDots.last;
     for (var i = 0; i < 400; i++) {
       final a = 2 * math.pi * i / 400;
-      rig.emitRaw(rig.magnetAt(
-        Vec3(centre.x + 2 * math.cos(a), centre.y + 2 * math.sin(a), 0),
-      ));
+      rig.emitRaw(
+        rig.magnetAt(
+          Vec3(centre.x + 2 * math.cos(a), centre.y + 2 * math.sin(a), 0),
+        ),
+      );
     }
     expect(rig.controller.drawing.strokes.length, 1);
     expect(rig.controller.drawing.strokes.single.length, greaterThan(200));

@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
+
 import '../painters/sketch_painter.dart';
 
 class GyroscopePage extends StatefulWidget {
@@ -105,10 +107,9 @@ class _GyroscopePageState extends State<GyroscopePage> {
             right: 0,
             child: Center(
               child: ElevatedButton(
-                onPressed:
-                    _isSensorAvailable
-                        ? (_isListening ? _stopListening : _startListening)
-                        : null,
+                onPressed: _isSensorAvailable
+                    ? (_isListening ? _stopListening : _startListening)
+                    : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _isListening ? Colors.red : Colors.green,
                   padding: const EdgeInsets.symmetric(

@@ -18,20 +18,19 @@ class TunePanel extends StatelessWidget {
       double v,
       (double, double) range,
       ValueChanged<double> set,
-    ) =>
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text('$label: $shown'),
-            Slider(
-              key: Key('slider-$key'),
-              value: v.clamp(range.$1, range.$2),
-              min: range.$1,
-              max: range.$2,
-              onChanged: set,
-            ),
-          ],
-        );
+    ) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('$label: $shown'),
+        Slider(
+          key: Key('slider-$key'),
+          value: v.clamp(range.$1, range.$2),
+          min: range.$1,
+          max: range.$2,
+          onChanged: set,
+        ),
+      ],
+    );
 
     return Padding(
       padding: const EdgeInsets.all(16),

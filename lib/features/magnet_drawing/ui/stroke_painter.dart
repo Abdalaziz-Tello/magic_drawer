@@ -53,7 +53,11 @@ class StrokePainter extends CustomPainter {
     final c = cursor;
     if (c != null) {
       final o = _toPx(c, size);
-      canvas.drawCircle(o, 8, Paint()..color = Colors.red.withValues(alpha: 0.4));
+      canvas.drawCircle(
+        o,
+        8,
+        Paint()..color = Colors.red.withValues(alpha: 0.4),
+      );
       canvas.drawCircle(o, 3, Paint()..color = Colors.red);
     }
   }

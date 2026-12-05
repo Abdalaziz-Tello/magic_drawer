@@ -13,15 +13,14 @@ const double iosSaturationUt = 1900;
 final class IosMagnetometerSource implements MagnetometerSource {
   @override
   Stream<FieldSample> samples() =>
-      magnetometerEventStream(samplingPeriod: SensorInterval.fastestInterval)
-          .map(
-            (e) => FieldSample(
-              field: Vec3(e.x, e.y, e.z),
-              timestamp: Duration(
-                microseconds: e.timestamp.microsecondsSinceEpoch,
-              ),
-            ),
-          );
+      magnetometerEventStream(
+        samplingPeriod: SensorInterval.fastestInterval,
+      ).map(
+        (e) => FieldSample(
+          field: Vec3(e.x, e.y, e.z),
+          timestamp: Duration(microseconds: e.timestamp.microsecondsSinceEpoch),
+        ),
+      );
 
   @override
   Future<SourceInfo> info() async => const SourceInfo(label: 'ios-raw');

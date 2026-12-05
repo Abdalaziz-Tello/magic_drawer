@@ -39,11 +39,14 @@ class _RawViewScreenState extends State<RawViewScreen> {
   @override
   void initState() {
     super.initState();
-    _source.info().then((i) {
-      if (mounted) setState(() => _info = i);
-    }).catchError((Object e) {
-      if (mounted) setState(() => _error = '$e');
-    });
+    _source
+        .info()
+        .then((i) {
+          if (mounted) setState(() => _info = i);
+        })
+        .catchError((Object e) {
+          if (mounted) setState(() => _error = '$e');
+        });
     _sub = _source.samples().listen(
       _onSample,
       onError: (Object e) {
@@ -115,18 +118,25 @@ class _RawViewScreenState extends State<RawViewScreen> {
               ),
             const SizedBox(height: 8),
             DefaultTextStyle.merge(
-              style: const TextStyle(fontSize: 20, fontFeatures: [
-                FontFeature.tabularFigures(),
-              ]),
+              style: const TextStyle(
+                fontSize: 20,
+                fontFeatures: [FontFeature.tabularFigures()],
+              ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text('bx ${f(v.x)} µT',
-                      style: TextStyle(color: FieldChartPainter.colors[0])),
-                  Text('by ${f(v.y)} µT',
-                      style: TextStyle(color: FieldChartPainter.colors[1])),
-                  Text('bz ${f(v.z)} µT',
-                      style: TextStyle(color: FieldChartPainter.colors[2])),
+                  Text(
+                    'bx ${f(v.x)} µT',
+                    style: TextStyle(color: FieldChartPainter.colors[0]),
+                  ),
+                  Text(
+                    'by ${f(v.y)} µT',
+                    style: TextStyle(color: FieldChartPainter.colors[1]),
+                  ),
+                  Text(
+                    'bz ${f(v.z)} µT',
+                    style: TextStyle(color: FieldChartPainter.colors[2]),
+                  ),
                   Text('|B| ${f(v.length)} µT'),
                 ],
               ),

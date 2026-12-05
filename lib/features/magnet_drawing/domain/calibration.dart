@@ -24,8 +24,10 @@ CalibrationOutcome fitCalibration({
   required List<Vec3> fields,
 }) {
   if (dots.length != fields.length || dots.length < 4) {
-    throw ArgumentError('Need ≥ 4 dots with one field each; got '
-        '${dots.length} dots, ${fields.length} fields');
+    throw ArgumentError(
+      'Need ≥ 4 dots with one field each; got '
+      '${dots.length} dots, ${fields.length} fields',
+    );
   }
 
   List<double> residuals(List<double> p) {

@@ -32,13 +32,12 @@ class SketchPainter extends CustomPainter {
         path.lineTo(points[i].position.dx, points[i].position.dy);
       }
 
-      final paint =
-          Paint()
-            ..color = points[0].color
-            ..strokeWidth = points[0].size
-            ..strokeCap = StrokeCap.round
-            ..strokeJoin = StrokeJoin.round
-            ..style = PaintingStyle.stroke;
+      final paint = Paint()
+        ..color = points[0].color
+        ..strokeWidth = points[0].size
+        ..strokeCap = StrokeCap.round
+        ..strokeJoin = StrokeJoin.round
+        ..style = PaintingStyle.stroke;
 
       canvas.drawPath(path, paint);
     }
@@ -46,33 +45,29 @@ class SketchPainter extends CustomPainter {
     // Draw the cursor
     if (currentPosition != null) {
       // Draw outer glow
-      final outerGlowPaint =
-          Paint()
-            ..color = Colors.red.withValues(alpha: 0.2)
-            ..style = PaintingStyle.fill
-            ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
+      final outerGlowPaint = Paint()
+        ..color = Colors.red.withValues(alpha: 0.2)
+        ..style = PaintingStyle.fill
+        ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 8);
       canvas.drawCircle(currentPosition!, 20.0, outerGlowPaint);
 
       // Draw middle circle
-      final middleCirclePaint =
-          Paint()
-            ..color = Colors.red.withValues(alpha: 0.5)
-            ..style = PaintingStyle.fill;
+      final middleCirclePaint = Paint()
+        ..color = Colors.red.withValues(alpha: 0.5)
+        ..style = PaintingStyle.fill;
       canvas.drawCircle(currentPosition!, 10.0, middleCirclePaint);
 
       // Draw inner circle
-      final innerCirclePaint =
-          Paint()
-            ..color = Colors.red
-            ..style = PaintingStyle.fill;
+      final innerCirclePaint = Paint()
+        ..color = Colors.red
+        ..style = PaintingStyle.fill;
       canvas.drawCircle(currentPosition!, 5.0, innerCirclePaint);
 
       // Draw crosshair
-      final crosshairPaint =
-          Paint()
-            ..color = Colors.white
-            ..strokeWidth = 2.0
-            ..style = PaintingStyle.stroke;
+      final crosshairPaint = Paint()
+        ..color = Colors.white
+        ..strokeWidth = 2.0
+        ..style = PaintingStyle.stroke;
 
       // Horizontal line
       canvas.drawLine(

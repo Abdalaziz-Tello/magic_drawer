@@ -22,6 +22,5 @@ abstract interface class MagnetometerSource {
 }
 
 /// Picks the right source for the running platform.
-MagnetometerSource createPlatformMagnetometerSource() => Platform.isAndroid
-    ? AndroidUncalibratedSource()
-    : IosMagnetometerSource();
+MagnetometerSource createPlatformMagnetometerSource() =>
+    Platform.isAndroid ? AndroidUncalibratedSource() : IosMagnetometerSource();

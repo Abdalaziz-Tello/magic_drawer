@@ -1,6 +1,8 @@
 import 'dart:async';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:sensors_plus/sensors_plus.dart';
+
 import '../utils/sensor_checker.dart';
 import '../painters/sketch_painter.dart';
 
@@ -101,54 +103,55 @@ class _AccelerometerPageState extends State<AccelerometerPage> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      body:
-          !_isSensorAvailable
-              ? const Center(
-                child: Text('Accelerometer not available on this device'),
-              )
-              : Stack(
-                children: [
-                  CustomPaint(
-                    painter: SketchPainter(
-                      points: _points,
-                      currentPosition: _isListening ? _currentPosition : null,
-                    ),
-                    size: Size.infinite,
-                    child: Container(color: Colors.white),
+      body: !_isSensorAvailable
+          ? const Center(
+              child: Text('Accelerometer not available on this device'),
+            )
+          : Stack(
+              children: [
+                CustomPaint(
+                  painter: SketchPainter(
+                    points: _points,
+                    currentPosition: _isListening ? _currentPosition : null,
                   ),
-                  Positioned(
-                    bottom: 16,
-                    left: 0,
-                    right: 0,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        ElevatedButton.icon(
-                          onPressed:
-                              _isListening ? _stopListening : _startListening,
-                          icon: Icon(
-                            _isListening ? Icons.stop : Icons.play_arrow,
-                          ),
-                          label: Text(_isListening ? 'Stop' : 'Start'),
-                          style: ElevatedButton.styleFrom(
-                            backgroundColor:
-                                _isListening ? Colors.red : Colors.green,
-                            foregroundColor: Colors.white,
-                          ),
+                  size: Size.infinite,
+                  child: Container(color: Colors.white),
+                ),
+                Positioned(
+                  bottom: 16,
+                  left: 0,
+                  right: 0,
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      ElevatedButton.icon(
+                        onPressed: _isListening
+                            ? _stopListening
+                            : _startListening,
+                        icon: Icon(
+                          _isListening ? Icons.stop : Icons.play_arrow,
                         ),
-                        const SizedBox(width: 16),
-                        IconButton(
-                          icon: const Icon(Icons.clear),
-                          onPressed: _clearDrawing,
-                          style: IconButton.styleFrom(
-                            backgroundColor: Colors.white,
-                          ),
+                        label: Text(_isListening ? 'Stop' : 'Start'),
+                        style: ElevatedButton.styleFrom(
+                          backgroundColor: _isListening
+                              ? Colors.red
+                              : Colors.green,
+                          foregroundColor: Colors.white,
                         ),
-                      ],
-                    ),
+                      ),
+                      const SizedBox(width: 16),
+                      IconButton(
+                        icon: const Icon(Icons.clear),
+                        onPressed: _clearDrawing,
+                        style: IconButton.styleFrom(
+                          backgroundColor: Colors.white,
+                        ),
+                      ),
+                    ],
                   ),
-                ],
-              ),
+                ),
+              ],
+            ),
     );
   }
 }
