@@ -116,10 +116,14 @@ This repo is a friendly place for your first pull request. Read
 [CONTRIBUTING.md](CONTRIBUTING.md) to get started, and please follow the
 [Code of Conduct](CODE_OF_CONDUCT.md).
 
+[docs/prior-art.md](docs/prior-art.md) is the survey of published work this project builds on.
+
 <div dir="rtl">
 
 هذا المستودع مكان مرحِّب لأول طلب دمج (Pull Request) تقدّمه. اقرأ
 [دليل المساهمة](CONTRIBUTING.md) للبدء، والتزم بـ[ميثاق السلوك](CODE_OF_CONDUCT.md).
+
+الملف [docs/prior-art.md](docs/prior-art.md) هو مسح للأبحاث المنشورة التي يبني عليها هذا المشروع.
 
 </div>
 
